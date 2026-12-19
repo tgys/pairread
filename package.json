@@ -1,0 +1,38 @@
+{
+  "name": "pairread",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/sync-piper-assets.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/sync-piper-assets.mjs",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "sync:piper": "node scripts/sync-piper-assets.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "@mintplex-labs/piper-tts-web": "^1.0.5",
+    "@spelling-creator/spellophone": "^0.2.1",
+    "ephone": "^1.0.2",
+    "franc-min": "^6.2.0",
+    "idb": "^8.0.4",
+    "jszip": "^3.10.2",
+    "onnxruntime-web": "^1.31.1",
+    "pdfjs-dist": "^6.5.438",
+    "piper-plus": "^0.9.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.94.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}

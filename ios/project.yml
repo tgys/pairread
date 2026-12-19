@@ -1,0 +1,58 @@
+name: Pairread
+options:
+  bundleIdPrefix: com.pairread
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    PRODUCT_BUNDLE_IDENTIFIER: com.pairread.app
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SWIFT_VERSION: "5.0"
+    INFOPLIST_FILE: Pairread/Info.plist
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGN_IDENTITY: ""
+    DEVELOPMENT_TEAM: ""
+packages:
+  ZIPFoundation:
+    url: https://github.com/weichsel/ZIPFoundation
+    from: 0.9.19
+  sherpa-onnx:
+    url: https://github.com/k2-fsa/sherpa-onnx
+    exactVersion: 2.0.4
+  piper-phonemize:
+    url: https://github.com/csukuangfj/piper-phonemize
+    branch: master
+targets:
+  Pairread:
+    type: application
+    platform: iOS
+    sources:
+      - path: Pairread
+    dependencies:
+      - package: ZIPFoundation
+      - package: sherpa-onnx
+        product: sherpa-onnx
+      - package: piper-phonemize
+        product: piper-phonemize
+    settings:
+      base:
+        PRODUCT_NAME: Pairread
+        PRODUCT_BUNDLE_IDENTIFIER: com.pairread.app
+        GENERATE_INFOPLIST_FILE: false
+        INFOPLIST_FILE: Pairread/Info.plist
+        ENABLE_BITCODE: "NO"
+schemes:
+  Pairread:
+    build:
+      targets:
+        Pairread: all
+    run:
+      config: Debug
+    archive:
+      config: Release
